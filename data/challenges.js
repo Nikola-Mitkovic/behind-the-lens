@@ -127,10 +127,11 @@ const challenges = [
   },
   {
     "number": "19",
-    "title": "The Mushroom Kingdom",
-    "date": "October 10, 2027",
-    "description": "Find mushrooms, moss, acorns and miniature doors. Create photographic evidence that tiny woodland creatures actually exist.",
-    "note": "Make some shroom for imagination. Great things develop from the smallest ideas."
+    "title": "A Whole Latte Magic",
+    "date": "October 1, 2027",
+    "occasion": "International Coffee Day",
+    "description": "Grab your favourite coffee cup, a handful of coffee beans, an old book and a little morning sunlight. Capture the magic of a quiet coffee moment. Play with the rising steam, shadows and reflections to create a photograph that feels like a warm hug.",
+    "note": "Espresso yourself, trust your creative instincts and don't let the negatives filter out your confidence. You're brewing something beautiful, one shot at a time!"
   },
   {
     "number": "20",

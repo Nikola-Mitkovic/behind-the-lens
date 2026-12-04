@@ -10,11 +10,11 @@ Open `index.html` directly for a quick look. To test navigation and saved progre
 python -m http.server 8000
 ```
 
-Visit `http://localhost:8000/`. The first visit plays the camera sequence. Later visits open the introduction with a resume button when a challenge has been viewed. Replay opening starts the sequence again. Progress belongs to this browser and origin.
+Visit `http://localhost:8000/`. The first visit plays three handwritten greetings, each following a flash from the mounted camera unit. Later visits open the introduction with a resume button when a challenge has been viewed. Replay opening starts the sequence again. Progress belongs to this browser and origin.
 
 ## Explore
 
-Swipe or use the arrows to turn a page. On desktop, use the arrow keys or drag from a parchment margin. Tap the page or press Escape to finish the ink reveal. The journal index opens every challenge at any time. The right arrow on the December 31 card opens the closing letter. System reduced-motion preferences remove animated motion and flashes.
+Swipe or use the arrows to turn a page. On desktop, use the arrow keys or drag from a parchment margin. Tap the page or press Escape to finish the ink reveal. Challenge pages have a fixed navigation footer. Scroll the letter inside the parchment when extra reading space is needed. The journal index opens every challenge at any time. The right arrow on the December 31 card opens the closing letter. System reduced-motion preferences remove animated motion and flashes.
 
 ## Deploy on GitHub Pages
 

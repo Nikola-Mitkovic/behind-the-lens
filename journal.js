@@ -2,7 +2,7 @@
 const $ = id => document.getElementById(id);
 const page = $('page'), journal = $('journal'), opening = $('opening'), index = $('index');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
-const timing = {prepare: 180, greeting: 2350, turn: 155, ink: 780, step: 320};
+const timing = {prepare: 280, flash: 480, penPerLetter: 65, greeting: 2350, turn: 155, ink: 780, step: 320};
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const pad = n => String(n).padStart(2, '0');
 const storageKey = 'didika.lens.2027.v1';
@@ -68,6 +68,12 @@ function render(n, direction = 1) {
     el.className = 'ink';
     if (value) el.style.setProperty('--delay', (step++ * (fast ? 50 : timing.step)) + 'ms');
   }
+  if (item.occasion) {
+    const occasion = document.createElement('small');
+    occasion.textContent = item.occasion;
+    $('date').append(occasion);
+  }
+  $('story').scrollTop = 0;
   $('actions').replaceChildren();
   if (!n) {
     action('Let the magic begin', () => turn(1));
@@ -96,8 +102,9 @@ async function turn(n) {
     page.classList.remove('arrive','develop','writing');
     page.classList.add('depart');
     if (!motion.matches) await sleep(timing.turn);
+    const changingSection = !challenges[place-1] || !challenges[n-1];
     render(n,direction);
-    window.scrollTo(0,0);
+    if (changingSection) window.scrollTo(0,0);
     if (!motion.matches) await sleep(290);
   } finally { busy = false; }
 }
@@ -109,21 +116,39 @@ function finishOpening() {
   render(0);
   window.scrollTo(0,0);
 }
+// Reserve each word's full width so wrapping stays natural while the ink travels.
+function writeGreeting(message) {
+  const fragment = document.createDocumentFragment();
+  let elapsed = 0;
+  for (const word of message.split(' ')) {
+    if (elapsed) fragment.append(' ');
+    const span = document.createElement('span');
+    const duration = word.length * timing.penPerLetter;
+    span.style.setProperty('--start', elapsed + 'ms');
+    span.style.setProperty('--duration', duration + 'ms');
+    span.textContent = word;
+    fragment.append(span);
+    elapsed += duration;
+  }
+  $('greeting').replaceChildren(fragment);
+  return motion.matches ? 0 : elapsed;
+}
 async function playOpening() {
   const run = ++openingRun;
   journal.hidden = true;
   opening.hidden = false;
   $('greeting').textContent = '';
   $('skip').focus({preventScroll:true});
-  for (const message of ['Hello Didika,','We meet again','Ready for some camera magic']) {
+  for (const message of ['Hello Didika,','Hope you have a wonderful year ahead','Ready for some camera magic']) {
+    $('greeting').replaceChildren();
     opening.classList.remove('shoot');
     await sleep(timing.prepare);
     if (run !== openingRun) return;
     opening.classList.add('shoot');
-    await sleep(timing.prepare);
+    await sleep(timing.flash);
     if (run !== openingRun) return;
-    $('greeting').textContent = message;
-    await sleep(timing.greeting);
+    const writing = writeGreeting(message);
+    await sleep(writing + Math.max(timing.greeting, message.length * 85));
     if (run !== openingRun) return;
   }
   finishOpening();
